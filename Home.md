@@ -2,8 +2,14 @@
 - [x] Problem statement as discussed in class
 - [x] Programming language used
 - [ ] AOS concepts implemented (multiprogramming, locking, signalling)
+    - [x] Multiprogramming
+    - [ ] Locking
+    - [ ] Signalling
+    - [ ] Queuing
 - [ ] getblk cases handled - specifically how a request for a block is being handled.
 - [ ] Individual contribution of team members & learning part/experience
+    - [ ] Mayank
+    - [x] Samyak
 
 
 # Buffer Management System
@@ -11,8 +17,8 @@
 ## Problem Statement
 
 > Implement a model of how buffer cache works in an operating system,
-and show how the kernel and other processes interact to achieve this
-desired effect of buffer management.
+and show how the kernel and other processes interact with each other
+to achieve the desired effect of buffer management.
 
 ## Programming Languages
 
@@ -30,17 +36,19 @@ We used a variety of concepts:
 
 ### Multithreading
 
-We modeled the various processes running in a system as threads that would
+We modeled the various processes running in the system as separate threads, that would
 request a block from the kernel which runs in its own separate thread as a
 daemon thread.
 For this purpose we used the [threading](https://docs.python.org/3/library/threading.html)
 library in python.
 
-As one might notice, multithreading in python gives hosts to a large number of problems,
-and the most important one of them being that there is no sense of the *process execution levels* so 
-a thread may interrupt any other thread that is running irrespective of what it is doing (note
-that atomic operations are not interrupted while executing but that is hugely dependent on the
-type of compiler being used and cannot be controlled).
+As one might notice, multithreading in python gives hosts to a large number of
+problems, the most important of them being that there is no sense of the
+feature *process execution levels* that we enjoy in traditional operating
+systems so a thread may interrupt any other thread that is running irrespective
+of what it is doing (note that atomic operations are not interrupted while
+executing but that is hugely dependent on the type of compiler being used and
+cannot be controlled).
 
 To overcome this we used locks and threading queues(also called synchronized queues).
 
@@ -62,13 +70,13 @@ To overcome this we used locks and threading queues(also called synchronized que
 > We have version controlled this project using git and 
 is located [here](https://github.com/MayankKharbanda/GetBlock) on github.
 
-### Contributions made to the master branch of out project
+### Contributions made to the master branch of our project
 
 ![Commits](images/commits.png)
 
 ### Issues closed
 
-We have discussed every aspect of this project on github itself and are
+We have discussed every aspect of this project on github itself and is
 available for public view.
 
 ![issues](images/issue_closed.png)
@@ -81,4 +89,51 @@ have made available the corresponding version that are fully functional.
 ![releases](images/releases.png)
 
 ### Things we did. 
-> TODO - make a table.
+<table style='width:100%;table-layout:fixed;'>
+
+<thead>
+<tr>    
+<th> </th>
+<th style='width:40%;'>Mayank Kharbanda</th>
+<th style='width:40%;'>Samyak Ahuja</th>
+</tr>
+<thead>
+
+<tbody>
+<tr>
+<td>Individual Contribution</td>
+<td>
+- Buffer Management
+- Event Modelling
+- Bug fixes
+</td>
+<td>
+- Process Management 
+- Queueing behaviours
+- Graphical User Interface
+ </td>
+<tr>
+
+<tr>
+<td>Learning Part/Experience</td>
+<td>
+-
+-
+</td>
+<td>
+- Threading in Python
+- Using threading without introducing deadlocks and/or starvation.
+- Removing race conditions without falling back to synchronous operation.
+- Using Express application framework for Node.js
+- Pep8 guidelines for python code.
+</td>
+<tr>
+
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<tr>
+<tbody>
+
+</table>
