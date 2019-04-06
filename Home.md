@@ -99,33 +99,43 @@ have made available the corresponding version that are fully functional.
 </tr>
 <thead>
 
+
 <tbody>
+
 <tr>
 <td>Individual Contribution</td>
 <td>
-- Buffer Management
-- Event Modelling
-- Bug fixes
+<ul>
+<li>Buffer Management</li>
+<li>Event Modelling</li>
+<li>Bug fixes</li>
+</ul>
 </td>
 <td>
-- Process Management 
-- Queueing behaviours
-- Graphical User Interface
- </td>
+<ul>
+<li>Process Management</li>
+<li>Queueing behaviours</li>
+<li>Graphical User Interface</li>
+</ul>
+</td>
 <tr>
 
 <tr>
 <td>Learning Part/Experience</td>
 <td>
--
--
+<ul>
+<li></li>
+<li></li>
+</ul>
 </td>
 <td>
-- Threading in Python
-- Using threading without introducing deadlocks and/or starvation.
-- Removing race conditions without falling back to synchronous operation.
-- Using Express application framework for Node.js
-- Pep8 guidelines for python code.
+<ul>
+<li>Threading in Python</li>
+<li>Using threading without introducing deadlocks and/or starvation.</li>
+<li>Removing race conditions without falling back to synchronous operation.</li>
+<li>Using Express application framework for Node.js</li>
+<li>Pep8 guidelines for python code.</li>
+<ul>
 </td>
 <tr>
 
