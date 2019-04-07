@@ -1,18 +1,6 @@
-# Tasks
-- [x] Problem statement as discussed in class
-- [x] Programming language used
-- [x] AOS concepts implemented (multiprogramming, locking, signalling)
-    - [x] Multiprogramming
-    - [x] Locking
-    - [x] Queuing
-    - [x] Problems with our model
-- [x] getblk cases handled - specifically how a request for a block is being handled.
-- [x] Individual contribution of team members & learning part/experience
-    - [x] Mayank
-    - [x] Samyak
-
-
 # Buffer Management System
+
+> Authored by **Samyak Ahuja** & **Mayank Kharbanda**
 
 ## Problem Statement
 
@@ -71,6 +59,8 @@ We implemented queues as a service queue where different processes place their
 requests, which are then serviced by a daemon thread (the kernel) in an
 appropriate manner.
 
+<br>
+
 ### Problems with this model?
 
 The main problem with this model is that we have set up our queues in a FIFO
@@ -91,24 +81,49 @@ service high priority requests before other requests.
 We expect to solve these problems in the future releases.
 
 ## Getblock Cases
-All the five scenarios mentioned in the getblock algorithm are handled in the project. The algorithm runs with locking the buffer cache to maintain atomicity. If a process acquire a block in buffer cache, the interaction between process and the block is defined by a random sleep(within a range) of the process with the locked buffer.
+All the five scenarios mentioned in the getblock algorithm are handled in the
+project. The algorithm begins with locking the buffer cache to maintain
+atomicity. If a process acquires a buffer, the interaction between the process
+and the buffer is emulated by a random sleep (withing a pre-defined range).
 
 ### Scenario 1
-In this situation, buffer with required block is found in the hash queue, the buffer's lock is acquired and status is changed to **Busy** and assigned to requesting process after removing from free list.
+In this case, buffer with the requested block is found in the hash queue.  The
+buffer's lock is acquired, it's status is changed to **busy** and after
+removing it from the free list it is then assigned to the requesting process.
 
 ### Scenario 2
-Under this case, the block is not found in the hash queue, and free list is not empty. So the the buffer from the head of free list is removed from the free list and also from the present hash queue, and then added to the respective hash queue of the block and lock to the buffer is returned with status changed.
+In this case, the block being requested is not found in the hash queue and the
+free list is not empty. So the buffer from the head of free list is removed
+from the present hash queue and the free list, and then added to the respective
+hash queue of the block. The locked buffer is then returned with its status changed
+to **busy**.
 
 ### Scenario 3
-The case is similar to scenario 2, just a add that the buffer at the head of free list has some data to be written on the disk(delayed write). The buffer under this come with status **valid**(symbolizing that data is correct and modified, in our case.) and **not old**(means that buffer is not old, i.e. it is just added to the free list). The status is changed to **old**(as now the buffer has been encountered once at the head of the list) and put on asynchronous write by sending a flag and lock of the buffer to kernel for creating a separate thread to handle disk write.
+This case is similar to scenario 2, with an addition that the buffer at the
+head of free list has some data to be written on the disk(delayed write). The
+buffer under this come with status **valid**(symbolizing that data is correct
+and modified, in our case.) and **not old**(means that buffer is not old, i.e.
+it is just added to the free list). The status is changed to **old**(as now the
+buffer has been encountered once at the head of the list) and put on
+asynchronous write by sending a flag and lock of the buffer to kernel for
+creating a separate thread to handle disk write.
 
-The function that works on disk write sleeps for random time, symbolizing disk write and then calls release request to release the buffer and add to the free list, this time to the head(as status is **valid** and **old**).
+The function that works on disk write sleeps for random time, symbolizing disk
+write and then calls release request to release the buffer and add to the free
+list, this time to the head(as status is **valid** and **old**).
 
 ### Scenario 4
-In this, the block is neither in the hash queue, nor the free list is non empty, so it returns a flag to the kernel to wait/sleep the process until an event(free list becomes non empty) occurs.
+In this case, Neither the block is in the hash queue nor the free list is
+non-empty, so it returns a flag to the kernel to put the process requesting the
+block on wait/sleep until an event(free list becomes non empty) occurs.
 
 ### Scenario 5
-Under this, block is present in the hash queue, but is busy as some other process has lock over it. It returns a flag to kernel to wait/sleep the process until event(the buffer becomes free) occurs.
+In this case, the requested block is present in the hash queue but is busy as
+some other process has lock over it. It returns a flag to the kernel to put the
+process requesting the block on wait/sleep until an event(the buffer becomes
+free) occurs.
+
+<br>
 
 ## Individual Contribution
 
