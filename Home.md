@@ -6,9 +6,9 @@
     - [x] Locking
     - [x] Queuing
     - [x] Problems with our model
-- [ ] getblk cases handled - specifically how a request for a block is being handled.
-- [ ] Individual contribution of team members & learning part/experience
-    - [ ] Mayank
+- [x] getblk cases handled - specifically how a request for a block is being handled.
+- [x] Individual contribution of team members & learning part/experience
+    - [x] Mayank
     - [x] Samyak
 
 
@@ -37,8 +37,7 @@ We used a variety of concepts:
 ### Multithreading
 
 We modeled the various processes running in the system as separate threads, that would
-request a block from the kernel which runs in its own separate thread as a
-daemon thread.
+request a block from the kernel which runs in its own separate daemon thread.
 For this purpose we used the [threading](https://docs.python.org/3/library/threading.html)
 library in python.
 
@@ -92,7 +91,24 @@ service high priority requests before other requests.
 We expect to solve these problems in the future releases.
 
 ## Getblock Cases
-> TODO
+All the five scenarios mentioned in the getblock algorithm are handled in the project. The algorithm runs with locking the buffer cache to maintain atomicity. If a process acquire a block in buffer cache, the interaction between process and the block is defined by a random sleep(within a range) of the process with the locked buffer.
+
+### Scenario 1
+In this situation, buffer with required block is found in the hash queue, the buffer's lock is acquired and status is changed to **Busy** and assigned to requesting process after removing from free list.
+
+### Scenario 2
+Under this case, the block is not found in the hash queue, and free list is not empty. So the the buffer from the head of free list is removed from the free list and also from the present hash queue, and then added to the respective hash queue of the block and lock to the buffer is returned with status changed.
+
+### Scenario 3
+The case is similar to scenario 2, just a add that the buffer at the head of free list has some data to be written on the disk(delayed write). The buffer under this come with status **valid**(symbolizing that data is correct and modified, in our case.) and **not old**(means that buffer is not old, i.e. it is just added to the free list). The status is changed to **old**(as now the buffer has been encountered once at the head of the list) and put on asynchronous write by sending a flag and lock of the buffer to kernel for creating a separate thread to handle disk write.
+
+The function that works on disk write sleeps for random time, symbolizing disk write and then calls release request to release the buffer and add to the free list, this time to the head(as status is **valid** and **old**).
+
+### Scenario 4
+In this, the block is neither in the hash queue, nor the free list is non empty, so it returns a flag to the kernel to wait/sleep the process until an event(free list becomes non empty) occurs.
+
+### Scenario 5
+Under this, block is present in the hash queue, but is busy as some other process has lock over it. It returns a flag to kernel to wait/sleep the process until event(the buffer becomes free) occurs.
 
 ## Individual Contribution
 
@@ -138,6 +154,7 @@ have made available the corresponding version that are fully functional.
 <li>Buffer Management</li>
 <li>Event Modelling</li>
 <li>Bug fixes</li>
+<li>Modules Integration</li>
 </ul>
 </td>
 <td>
@@ -153,8 +170,11 @@ have made available the corresponding version that are fully functional.
 <td>Learning Part/Experience</td>
 <td>
 <ul>
-<li></li>
-<li></li>
+<li>Threading in Python.</li>
+<li>Handling Events and locks.</li>
+<li>Using Asyncio Library.</li>
+<li>Pep8 guidelines for python code.</li>
+<li>Smooth flow of a group project.</li>
 </ul>
 </td>
 <td>
