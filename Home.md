@@ -1,11 +1,11 @@
 # Tasks
 - [x] Problem statement as discussed in class
 - [x] Programming language used
-- [ ] AOS concepts implemented (multiprogramming, locking, signalling)
+- [x] AOS concepts implemented (multiprogramming, locking, signalling)
     - [x] Multiprogramming
-    - [ ] Locking
-    - [ ] Signalling
-    - [ ] Queuing
+    - [x] Locking
+    - [x] Queuing
+    - [x] Problems with our model
 - [ ] getblk cases handled - specifically how a request for a block is being handled.
 - [ ] Individual contribution of team members & learning part/experience
     - [ ] Mayank
@@ -53,14 +53,43 @@ cannot be controlled).
 To overcome this we used locks and threading queues(also called synchronized queues).
 
 ### Locking
-> TODO
+
+Locks in python are a synchronization primitive that can be thought of as a
+flag which can be either locked or unlocked, without really locking anything.
+If say thread A has acquired a lock and if thread B comes along and tries to
+acquire the same lock it blocks until thread A releases the lock.
+
+We have used a lock on each buffer and a separate lock on the entire buffer
+cache structure.
 
 ### Threading Queues
-> TODO
 
-### Why signalling was not needed?
-> optional
+Queue here refers to a synchronized queue class which is useful in threading
+environments where information between threads (here, kernel and a process)
+must be safely exchanged.
 
+We implemented queues as a service queue where different processes place their
+requests, which are then serviced by a daemon thread (the kernel) in an
+appropriate manner.
+
+### Problems with this model?
+
+The main problem with this model is that we have set up our queues in a FIFO
+manner.  Now when a process requests for a block and for some reason (listed in
+next section) it is not able to get a buffer, it sleeps and waits for a/the
+buffer to become free and when a/the buffer does become free it again puts in
+a request. Now since our queue works in a FIFO manner, the request made by
+the process that just woke up is serviced only after the requests that are before it in the
+queue are serviced.  This is where the problem arises, since what our model
+should do is that the above mentioned process should immediately get the buffer that became free,
+that is the request it made should be immediately serviced.
+
+What we can do to solve this problem is to use a Priority Queue instead of a
+FIFO queue.  Now whenever a request is added to the Priority queue, it is added
+to its appropriate place using efficient sort algorithms. In this way we can
+service high priority requests before other requests.
+
+We expect to solve these problems in the future releases.
 
 ## Getblock Cases
 > TODO
